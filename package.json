@@ -12,6 +12,7 @@
     "test:run": "vitest run",
     "lint:fix": "eslint . --fix",
     "create:feature": "node scripts/create-feature.mjs",
+    "seed:events": "node scripts/seed-events.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
