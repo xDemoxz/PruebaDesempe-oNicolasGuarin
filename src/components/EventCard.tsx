@@ -15,7 +15,7 @@ export function EventCard({
 }: EventCardProps) {
   return (
     <article className="overflow-hidden rounded-lg bg-white shadow-sm transition hover:shadow-md">
-      <Link to={`/Event/${event.id}`}>
+      <Link to={`/events/${event.id}`}>
         <SafeImage
           src={event.images?.[0]?.url}
           alt={event.name}
@@ -24,7 +24,7 @@ export function EventCard({
       </Link>
 
       <div className="p-4">
-        <Link to={`/products/${event.id}`}>
+        <Link to={`/events/${event.id}`}>
           <h3 className="font-medium text-gray-800 hover:text-blue-600">
             {event.name}
           </h3>

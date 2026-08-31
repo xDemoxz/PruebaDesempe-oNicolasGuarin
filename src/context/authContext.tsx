@@ -22,14 +22,12 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true); // arrancamos SIN saber si hay sesión
+  // Inicializador perezoso: si no hay token no hay nada que rehidratar, así
+  // que arrancamos ya resueltos en vez de apagar el flag dentro del efecto.
+  const [isLoading, setIsLoading] = useState(() => Boolean(tokenStorage.get()));
 
   useEffect(() => {
-    const token = tokenStorage.get();
-    if (!token) {
-      setIsLoading(false);
-      return;
-    }
+    if (!tokenStorage.get()) return;
 
     authService
       .getMe()
