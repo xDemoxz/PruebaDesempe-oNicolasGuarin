@@ -8,7 +8,7 @@ export interface Event {
   price: number;
   capacity: number;
   categoryId: string;
-  images: EventImage;
+  images: EventImage[];
   createdAt: string;
   updatedAt: string;
 }
