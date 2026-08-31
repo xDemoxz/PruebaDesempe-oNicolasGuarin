@@ -1,7 +1,7 @@
 // import { Button } from '@/components/ui';
 
 import { useState, type FormEvent } from 'react';
-import { useNavigate, Link } from 'react-router';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/context/authContext';
 
 export default function Login() {

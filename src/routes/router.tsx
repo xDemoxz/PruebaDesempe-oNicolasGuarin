@@ -1,13 +1,15 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from '@/components/Layout';
 import { ProtectedRoute } from './ProtectedRoute';
-import { HomePage } from '@/features/home/pages/HomePage';
 import Login from '@/features/login/pages/Login';
 import Register from '@/features/register/pages/Register';
 import FavoritesPage from '@/features/favorites/pages/favorites';
 import CategoriesPage from '@/features/categories/pages/CategoriesPage';
 import CategoryDetailPage from '@/features/categories/pages/CategoryDetailPage';
 import CategoryFormPage from '@/features/categories/pages/CategoryFormPage';
+import EventsPage from '@/features/events/pages/EventsPage';
+import EventDetailPage from '@/features/events/pages/EventDetailPage';
+import EventFormPage from '@/features/events/pages/EventFormPage';
 import { NotFoundPage } from '@/components/NotFoundPage';
 
 export function AppRouter() {
@@ -19,13 +21,30 @@ export function AppRouter() {
         <Route path="/register" element={<Register />} />
 
         <Route element={<Layout />}>
-          {/* --- Públicas: un visitante sin sesión puede ver todo esto --- */}
-          <Route index element={<HomePage />} />
+          {/* ---------- Públicas: visitante sin sesión ---------- */}
+          <Route index element={<EventsPage />} />
+          <Route path="/events" element={<EventsPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
 
-          {/* --- Solo admin --- */}
-          {/* Va antes de /categories/:id por legibilidad; React Router
-              prioriza el segmento estático "new" sobre el dinámico igual. */}
+          {/* ---------- Solo admin ---------- */}
+          {/* Van antes que las dinámicas por legibilidad; React Router prioriza
+              el segmento estático ("new") sobre el dinámico (":id") igual. */}
+          <Route
+            path="/events/new"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <EventFormPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/events/:id/edit"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <EventFormPage />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/categories/new"
             element={
@@ -43,9 +62,11 @@ export function AppRouter() {
             }
           />
 
+          {/* Detalles públicos, después de las rutas admin */}
+          <Route path="/events/:id" element={<EventDetailPage />} />
           <Route path="/categories/:id" element={<CategoryDetailPage />} />
 
-          {/* --- Requieren sesión (cualquier rol) --- */}
+          {/* ---------- Requieren sesión (cualquier rol) ---------- */}
           <Route
             path="/favorites"
             element={
@@ -55,7 +76,7 @@ export function AppRouter() {
             }
           />
 
-          {/* 404 dentro del layout: un fallo de ruta no deja pantalla en blanco */}
+          {/* 404 dentro del layout: una ruta mala no deja pantalla en blanco */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
