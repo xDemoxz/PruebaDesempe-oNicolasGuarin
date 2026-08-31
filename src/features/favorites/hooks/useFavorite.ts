@@ -25,6 +25,9 @@ export function useFavorites() {
   }, []);
 
   useEffect(() => {
+    // El efecto dispara la carga inicial: marcar "cargando" antes de la
+    // petición es el propósito del hook, no una sincronización evitable.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 
